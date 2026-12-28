@@ -1,0 +1,6 @@
+<Window x:Class="Pityker.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pityker"
+        Width="1200"
+        Height="800" />

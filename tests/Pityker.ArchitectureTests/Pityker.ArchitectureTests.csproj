@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Ссылается на WPF-проект, поэтому только Windows -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Pityker.Testing/Pityker.Testing.csproj" />
+    <ProjectReference Include="../../desktop/Pityker.Desktop/Pityker.Desktop.csproj" />
+  </ItemGroup>
+</Project>

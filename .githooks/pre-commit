@@ -1,0 +1,16 @@
+#!/bin/sh
+# Проверка стиля C#-файлов, попавших в коммит.
+files=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMR -- '*.cs')
+[ -z "$files" ] && exit 0
+
+dotnet=$(git config --get pityker.dotnet || echo dotnet)
+
+export DOTNET_NOLOGO=1
+set -f
+IFS='
+'
+# shellcheck disable=SC2086
+if ! "$dotnet" format Pityker.sln --verify-no-changes --include $files; then
+    echo "Проверка стиля не прошла. Исправить: dotnet format Pityker.sln" >&2
+    exit 1
+fi

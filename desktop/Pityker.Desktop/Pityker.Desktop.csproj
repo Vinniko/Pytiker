@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Pityker.Ui/Pityker.Ui.csproj" />
+    <ProjectReference Include="../../src/Pityker.Application/Pityker.Application.csproj" />
+    <ProjectReference Include="../../src/Pityker.Infrastructure/Pityker.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

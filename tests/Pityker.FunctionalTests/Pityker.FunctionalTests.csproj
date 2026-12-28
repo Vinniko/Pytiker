@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Pityker.Testing/Pityker.Testing.csproj" />
+    <ProjectReference Include="../../src/Pityker.Infrastructure/Pityker.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
