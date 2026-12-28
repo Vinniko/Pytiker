@@ -1,7 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="NSubstitute" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../Pityker.Testing/Pityker.Testing.csproj" />
     <ProjectReference Include="../../src/Pityker.Domain/Pityker.Domain.csproj" />
     <ProjectReference Include="../../src/Pityker.Application/Pityker.Application.csproj" />
+    <ProjectReference Include="../../src/Pityker.Infrastructure/Pityker.Infrastructure.csproj" />
   </ItemGroup>
 </Project>
