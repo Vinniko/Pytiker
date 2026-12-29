@@ -3,7 +3,24 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <!-- Release берёт боевые настройки, Debug — свои локальные -->
+    <AppSettingsFile>../../appsettings.json</AppSettingsFile>
+    <AppSettingsFile Condition="'$(Configuration)' == 'Release'">../../appsettings.Production.json</AppSettingsFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="$(AppSettingsFile)" Link="appsettings.json" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+  <Target Name="CheckAppSettings" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(AppSettingsFile)')"
+           Text="Нет файла настроек $(AppSettingsFile). Скопируйте appsettings.Local.json в appsettings.json в корне репозитория." />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="../Pityker.Ui/Pityker.Ui.csproj" />

@@ -1,13 +1,15 @@
 using Microsoft.Extensions.DependencyInjection;
 using Pityker.Domain.MessageBus.Interfaces;
 using Pityker.Infrastructure;
+using Pityker.Testing;
 using Pityker.Testing.TestCases;
 
 namespace Pityker.ArchitectureTests;
 
 public class ContainerTests : UnitTestCase
 {
-    private readonly IServiceCollection _services = new ServiceCollection().AddPityker();
+    private readonly IServiceCollection _services =
+        new ServiceCollection().AddPityker(TestSettings.MissingDatabasePath);
 
     [Fact]
     public async Task AddPityker_AllRegistrations_CanBeResolved()
