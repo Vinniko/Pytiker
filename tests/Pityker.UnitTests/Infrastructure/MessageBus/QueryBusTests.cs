@@ -2,10 +2,11 @@ using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 using Pityker.Domain.MessageBus.Interfaces;
 using Pityker.Infrastructure.MessageBus;
+using Pityker.Testing.TestCases;
 
 namespace Pityker.UnitTests.Infrastructure.MessageBus;
 
-public class QueryBusTests
+public class QueryBusTests : UnitTestCase
 {
     private readonly ServiceCollection _services = new();
     private readonly IQueryHandler<TestQuery, string> _handler = Substitute.For<IQueryHandler<TestQuery, string>>();
@@ -14,7 +15,7 @@ public class QueryBusTests
     [Fact]
     public async Task AskAsync_HandlerRegistered_ReturnsItsResult()
     {
-        var token = TestContext.Current.CancellationToken;
+        var token = CancellationToken;
         _services.AddSingleton(_handler);
         _handler.HandleAsync(_query, token).Returns("answer");
 
@@ -42,8 +43,8 @@ public class QueryBusTests
         await using var provider = _services.BuildServiceProvider(validateScopes: true);
         var bus = new QueryBus(provider.GetRequiredService<IServiceScopeFactory>());
 
-        await bus.AskAsync(_query, TestContext.Current.CancellationToken);
-        await bus.AskAsync(_query, TestContext.Current.CancellationToken);
+        await bus.AskAsync(_query, CancellationToken);
+        await bus.AskAsync(_query, CancellationToken);
 
         Assert.Equal(2, resolved);
     }
@@ -53,7 +54,7 @@ public class QueryBusTests
         await using var provider = _services.BuildServiceProvider(validateScopes: true);
         var bus = new QueryBus(provider.GetRequiredService<IServiceScopeFactory>());
 
-        return await bus.AskAsync(_query, TestContext.Current.CancellationToken);
+        return await bus.AskAsync(_query, CancellationToken);
     }
 
     public sealed record TestQuery : IQuery<string>;

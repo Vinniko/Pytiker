@@ -4,10 +4,11 @@ using NSubstitute;
 using Pityker.Domain.MessageBus;
 using Pityker.Domain.MessageBus.Interfaces;
 using Pityker.Infrastructure.MessageBus;
+using Pityker.Testing.TestCases;
 
 namespace Pityker.UnitTests.Infrastructure.MessageBus;
 
-public class BusServiceCollectionExtensionsTests
+public class BusServiceCollectionExtensionsTests : UnitTestCase
 {
     private readonly ServiceCollection _services = new();
 

@@ -1,10 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
 using Pityker.Domain.MessageBus.Interfaces;
 using Pityker.Infrastructure.MessageBus;
+using Pityker.Testing.TestCases;
 
 namespace Pityker.UnitTests.Infrastructure.MessageBus;
 
-public class TestBusServiceCollectionExtensionsTests
+public class TestBusServiceCollectionExtensionsTests : UnitTestCase
 {
     [Fact]
     public async Task UseTestBuses_AfterAddBuses_ReplacesBothBuses()
