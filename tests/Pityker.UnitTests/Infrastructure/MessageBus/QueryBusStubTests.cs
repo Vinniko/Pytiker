@@ -11,15 +11,20 @@ public class QueryBusStubTests : UnitTestCase
     [Fact]
     public async Task AskAsync_ResultsForDifferentQueries_DoNotDependOnOrder()
     {
+        var countQuery = new CountQuery();
+        var nameQuery = new NameQuery();
         _stub.SetResult<NameQuery, string>("name");
         _stub.SetResult<CountQuery, int>(42);
 
-        var count = await _stub.AskAsync(new CountQuery(), CancellationToken);
-        var name = await _stub.AskAsync(new NameQuery(), CancellationToken);
+        var count = await _stub.AskAsync(countQuery, CancellationToken);
+        var name = await _stub.AskAsync(nameQuery, CancellationToken);
 
         Assert.Equal(42, count);
         Assert.Equal("name", name);
-        Assert.Equal([new CountQuery(), new NameQuery()], _stub.Asked);
+        Assert.Collection(
+            _stub.Asked,
+            query => Assert.Same(countQuery, query),
+            query => Assert.Same(nameQuery, query));
     }
 
     [Fact]
