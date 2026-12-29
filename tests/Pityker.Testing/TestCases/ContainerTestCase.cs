@@ -13,10 +13,13 @@ public abstract class ContainerTestCase : IAsyncLifetime
     /// <summary>Отменяется, когда останавливают прогон тестов.</summary>
     protected static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
+    /// <summary>Без <c>DatabaseTestCase</c> базы нет: обращение к ней завершится ошибкой.</summary>
+    protected virtual string DatabasePath => TestSettings.MissingDatabasePath;
+
     public virtual ValueTask InitializeAsync()
     {
         var services = new ServiceCollection();
-        services.AddPityker();
+        services.AddPityker(DatabasePath);
         ConfigureServices(services);
 
         _provider = services.BuildServiceProvider(

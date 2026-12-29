@@ -59,7 +59,7 @@ public class BusServiceCollectionExtensionsTests : UnitTestCase
     private void AssertRegistered(Type service, Type implementation, ServiceLifetime lifetime)
     {
         var descriptor = Assert.Single(_services, item => item.ServiceType == service);
-        Assert.Equal(implementation, descriptor.ImplementationType);
+        Assert.Same(implementation, descriptor.ImplementationType);
         Assert.Equal(lifetime, descriptor.Lifetime);
     }
 
