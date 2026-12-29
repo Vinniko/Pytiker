@@ -1,9 +1,10 @@
 using Pityker.Domain.MessageBus.Interfaces;
 using Pityker.Infrastructure.MessageBus;
+using Pityker.Testing.TestCases;
 
 namespace Pityker.UnitTests.Infrastructure.MessageBus;
 
-public class QueryBusStubTests
+public class QueryBusStubTests : UnitTestCase
 {
     private readonly QueryBusStub _stub = new();
 
@@ -13,8 +14,8 @@ public class QueryBusStubTests
         _stub.SetResult<NameQuery, string>("name");
         _stub.SetResult<CountQuery, int>(42);
 
-        var count = await _stub.AskAsync(new CountQuery(), TestContext.Current.CancellationToken);
-        var name = await _stub.AskAsync(new NameQuery(), TestContext.Current.CancellationToken);
+        var count = await _stub.AskAsync(new CountQuery(), CancellationToken);
+        var name = await _stub.AskAsync(new NameQuery(), CancellationToken);
 
         Assert.Equal(42, count);
         Assert.Equal("name", name);
@@ -25,7 +26,7 @@ public class QueryBusStubTests
     public async Task AskAsync_ResultIsNotSet_Throws()
     {
         await Assert.ThrowsAsync<InvalidOperationException>(
-            () => _stub.AskAsync(new CountQuery(), TestContext.Current.CancellationToken));
+            () => _stub.AskAsync(new CountQuery(), CancellationToken));
     }
 
     [Fact]
@@ -35,7 +36,7 @@ public class QueryBusStubTests
         _stub.SetException<CountQuery>(expected);
 
         var actual = await Assert.ThrowsAsync<TimeoutException>(
-            () => _stub.AskAsync(new CountQuery(), TestContext.Current.CancellationToken));
+            () => _stub.AskAsync(new CountQuery(), CancellationToken));
 
         Assert.Same(expected, actual);
     }

@@ -5,6 +5,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../Pityker.Testing/Pityker.Testing.csproj" />
     <ProjectReference Include="../../desktop/Pityker.Desktop/Pityker.Desktop.csproj" />
   </ItemGroup>

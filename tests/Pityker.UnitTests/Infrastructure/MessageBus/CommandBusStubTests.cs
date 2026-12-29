@@ -1,10 +1,11 @@
 using Pityker.Domain.MessageBus;
 using Pityker.Domain.MessageBus.Interfaces;
 using Pityker.Infrastructure.MessageBus;
+using Pityker.Testing.TestCases;
 
 namespace Pityker.UnitTests.Infrastructure.MessageBus;
 
-public class CommandBusStubTests
+public class CommandBusStubTests : UnitTestCase
 {
     private readonly CommandBusStub _stub = new();
 
@@ -14,7 +15,7 @@ public class CommandBusStubTests
         var command = new CountCommand();
         _stub.SetResult<CountCommand, int>(42);
 
-        var result = await _stub.DispatchAsync(command, TestContext.Current.CancellationToken);
+        var result = await _stub.DispatchAsync(command, CancellationToken);
 
         Assert.Equal(42, result);
         Assert.Same(command, Assert.Single(_stub.Dispatched));
@@ -23,7 +24,7 @@ public class CommandBusStubTests
     [Fact]
     public async Task DispatchAsync_CommandWithoutResult_NeedsNoSetup()
     {
-        await _stub.DispatchAsync(new VoidCommand(), TestContext.Current.CancellationToken);
+        await _stub.DispatchAsync(new VoidCommand(), CancellationToken);
 
         Assert.IsType<VoidCommand>(Assert.Single(_stub.Dispatched));
     }
@@ -32,7 +33,7 @@ public class CommandBusStubTests
     public async Task DispatchAsync_ResultIsNotSet_Throws()
     {
         await Assert.ThrowsAsync<InvalidOperationException>(
-            () => _stub.DispatchAsync(new CountCommand(), TestContext.Current.CancellationToken));
+            () => _stub.DispatchAsync(new CountCommand(), CancellationToken));
     }
 
     [Fact]
@@ -42,7 +43,7 @@ public class CommandBusStubTests
         _stub.SetException<VoidCommand>(expected);
 
         var actual = await Assert.ThrowsAsync<TimeoutException>(
-            () => _stub.DispatchAsync(new VoidCommand(), TestContext.Current.CancellationToken));
+            () => _stub.DispatchAsync(new VoidCommand(), CancellationToken));
 
         Assert.Same(expected, actual);
     }

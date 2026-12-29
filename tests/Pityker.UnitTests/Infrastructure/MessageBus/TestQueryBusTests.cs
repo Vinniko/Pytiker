@@ -1,10 +1,11 @@
 using NSubstitute;
 using Pityker.Domain.MessageBus.Interfaces;
 using Pityker.Infrastructure.MessageBus;
+using Pityker.Testing.TestCases;
 
 namespace Pityker.UnitTests.Infrastructure.MessageBus;
 
-public class TestQueryBusTests
+public class TestQueryBusTests : UnitTestCase
 {
     private readonly IQueryBus _realBus = Substitute.For<IQueryBus>();
     private readonly Message _message = new();
@@ -19,7 +20,7 @@ public class TestQueryBusTests
     [Fact]
     public async Task AskAsync_ByDefault_UsesRealBusAndRecords()
     {
-        var result = await _bus.AskAsync(_message, TestContext.Current.CancellationToken);
+        var result = await _bus.AskAsync(_message, CancellationToken);
 
         Assert.Equal(1, result);
         Assert.Same(_message, Assert.Single(_bus.Asked));
@@ -30,7 +31,7 @@ public class TestQueryBusTests
     {
         _bus.EnableStub().SetResult<Message, int>(2);
 
-        var result = await _bus.AskAsync(_message, TestContext.Current.CancellationToken);
+        var result = await _bus.AskAsync(_message, CancellationToken);
 
         Assert.Equal(2, result);
         Assert.Same(_message, Assert.Single(_bus.Asked));
@@ -43,7 +44,7 @@ public class TestQueryBusTests
         _bus.EnableStub().SetResult<Message, int>(2);
         _bus.DisableStub();
 
-        var result = await _bus.AskAsync(_message, TestContext.Current.CancellationToken);
+        var result = await _bus.AskAsync(_message, CancellationToken);
 
         Assert.Equal(1, result);
     }

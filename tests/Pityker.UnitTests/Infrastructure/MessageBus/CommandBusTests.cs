@@ -2,10 +2,11 @@ using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 using Pityker.Domain.MessageBus.Interfaces;
 using Pityker.Infrastructure.MessageBus;
+using Pityker.Testing.TestCases;
 
 namespace Pityker.UnitTests.Infrastructure.MessageBus;
 
-public class CommandBusTests
+public class CommandBusTests : UnitTestCase
 {
     private readonly ServiceCollection _services = new();
     private readonly ICommandHandler<TestCommand, int> _handler = Substitute.For<ICommandHandler<TestCommand, int>>();
@@ -14,7 +15,7 @@ public class CommandBusTests
     [Fact]
     public async Task DispatchAsync_HandlerRegistered_ReturnsItsResult()
     {
-        var token = TestContext.Current.CancellationToken;
+        var token = CancellationToken;
         _services.AddSingleton(_handler);
         _handler.HandleAsync(_command, token).Returns(42);
 
@@ -83,8 +84,8 @@ public class CommandBusTests
         await using var provider = _services.BuildServiceProvider(validateScopes: true);
         var bus = new CommandBus(provider.GetRequiredService<IServiceScopeFactory>());
 
-        await bus.DispatchAsync(_command, TestContext.Current.CancellationToken);
-        await bus.DispatchAsync(_command, TestContext.Current.CancellationToken);
+        await bus.DispatchAsync(_command, CancellationToken);
+        await bus.DispatchAsync(_command, CancellationToken);
 
         Assert.Equal(2, created.Count);
         Assert.All(created, dependency => Assert.True(dependency.IsDisposed));
@@ -95,7 +96,7 @@ public class CommandBusTests
         await using var provider = _services.BuildServiceProvider(validateScopes: true);
         var bus = new CommandBus(provider.GetRequiredService<IServiceScopeFactory>());
 
-        return await bus.DispatchAsync(_command, TestContext.Current.CancellationToken);
+        return await bus.DispatchAsync(_command, CancellationToken);
     }
 
     public sealed record TestCommand : ICommand<int>;
